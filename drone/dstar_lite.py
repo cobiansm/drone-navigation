@@ -19,9 +19,9 @@ class DStarLite:
         self.kmap = None
         self.cost_key = None
 
-    # Heuristic: Chebyshev cells x t_move | consistent (each move >= t_move, turns >= 0)
+    # Heuristic: Chebyshev cells x cheapest move | consistent (each move >= that, turns >= 0)
     def _h(self, a, b):
-        return max(abs(a[0] - b[0]), abs(a[1] - b[1])) * self.p.t_move
+        return max(abs(a[0] - b[0]), abs(a[1] - b[1])) * min(self.p.t_move, self.p.t_diag)
 
     def _key(self, s):
         m = min(self.g.get(s, INF), self.rhs.get(s, INF))

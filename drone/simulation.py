@@ -113,11 +113,19 @@ class Simulation:
         states = [d.state] + d.plan
         return all(valid_step(a, b, self.kmap) for a, b in zip(states, states[1:]))
 
+    # Grid simulation: decide + apply with model action time
     def _advance(self, d):
+        nxt = self.decide(d)
+        if nxt is not None:
+            self.apply(d, nxt, action_time(d.state, nxt, self.p))
+
+    # Decide: target + replan if needed | returns next state, or None (finished / retry next call)
+    # Shared with the Webots controller (there the action is flown, then apply() with real time)
+    def decide(self, d):
         target = self._choose_target(d)
         if target is None:
             d.done, d.reason = True, "goal not found"
-            return
+            return None
         if target != d.target:
             d.target, d.plan = target, None
 
@@ -135,19 +143,23 @@ class Simulation:
                     d.target, d.plan = None, None
                 else:
                     d.done, d.reason = True, "no path"
-                return
+                return None
             if not res.path or tuple(res.path[0]) != d.state:
                 raise ValueError(f"Path must start at the drone's current state {d.state}")
             d.plan = [tuple(s) for s in res.path[1:]]
             if not d.plan:
                 d.done, d.reason = True, "empty plan"
-                return
+                return None
 
         nxt = d.plan.pop(0)
         if not valid_step(d.state, nxt, self.real):
             d.done, d.reason = True, "collision (invalid action)"
-            return
-        d.time += action_time(d.state, nxt, self.p)
+            return None
+        return nxt
+
+    # Apply: action executed in `elapsed` seconds -> stats, sense, goal check
+    def apply(self, d, nxt, elapsed):
+        d.time += elapsed
         if nxt[:2] == d.state[:2]:
             d.turns += 1
         else:

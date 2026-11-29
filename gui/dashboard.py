@@ -11,6 +11,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
 from drone.exploration import frontiers
+from drone.export_webots import WORLDS_DIR, export
 from drone.model import DIRS
 from drone.params import Params
 from drone.planners import PLANNERS
@@ -170,11 +171,14 @@ class Dashboard(ctk.CTk):
         ctk.CTkButton(frame, text="Generate scenario", command=self.generate, height=34, corner_radius=8,
                       fg_color=ACCENT, hover_color=ACCENT_HOVER, font=font(12, True)).pack(fill="x", padx=14, pady=(8, 6))
         row = ctk.CTkFrame(frame, fg_color="transparent")
-        row.pack(fill="x", padx=14, pady=(0, 12))
+        row.pack(fill="x", padx=14, pady=(0, 6))
         for i, (text, action) in enumerate((("Save JSON", self.save), ("Load JSON", self.load))):
             ctk.CTkButton(row, text=text, command=action, height=30, corner_radius=8, fg_color=FIELD,
                           hover_color=BORDER, border_width=1, border_color=BORDER,
                           font=font(12)).pack(side="left", expand=True, fill="x", padx=(0, 4) if i == 0 else (4, 0))
+        ctk.CTkButton(frame, text="Export to Webots", command=self.export_webots, height=30, corner_radius=8,
+                      fg_color=FIELD, hover_color=BORDER, border_width=1, border_color=BORDER,
+                      font=font(12)).pack(fill="x", padx=14, pady=(0, 12))
 
         frame = self._card(parent, "Mission")
         ctk.CTkSwitch(frame, text="Hidden goal (explore until seen)", variable=self.vars["hidden_goal"],
@@ -299,6 +303,20 @@ class Dashboard(ctk.CTk):
         if path:
             self.scenario.save(path, self.params())
 
+    # Export: .wbt + scenario JSON in webots/worlds | planner = the one selected in the toolbar
+    def export_webots(self):
+        path = filedialog.asksaveasfilename(defaultextension=".wbt", initialdir=WORLDS_DIR,
+                                            initialfile="scenario.wbt", filetypes=[("Webots world", "*.wbt")])
+        if not path:
+            return
+        try:
+            export(self.scenario, self.params(), path, planner=self.var_planner.get())
+        except (OSError, ValueError) as e:
+            messagebox.showerror("Could not export", str(e))
+            return
+        messagebox.showinfo("Exported", f"World saved to:\n{path}\n\nOpen it in Webots and press Play. "
+                                        f"Planner: {self.var_planner.get()}")
+
     def load(self):
         path = filedialog.askopenfilename(initialdir=self._folder(), filetypes=[("Scenario", "*.json")])
         if not path:
@@ -411,7 +429,7 @@ class Dashboard(ctk.CTk):
         except NotImplementedError as e:
             self.running = False
             messagebox.showinfo("Not implemented yet", f"{e}\n\nMeanwhile you can use "
-                                                       "'D* Lite' or 'BFS 2D (baseline)'.")
+                                                       "'D* Lite' or 'BFS 2D'.")
             return False
         except Exception:
             self.running = False

@@ -3,7 +3,7 @@
 # full_map=True: simulation passes the real map (knows everything, ideal reference)
 # Add a version (greedy, DFS, AI version, ...): same contract as a_star + register below
 from . import astar
-from .baselines import bfs_2d
+from .baselines import bfs_2d, dfs_2d
 from .dstar_lite import DStarLite
 
 
@@ -28,8 +28,9 @@ def as_planner(obj):
 
 # Name -> factory (fresh instance per simulation)
 PLANNERS = {
-    "A* (own)": lambda: FunctionPlanner(_a_star),
-    "A* ideal (full map)": lambda: FunctionPlanner(_a_star, full_map=True),
+    "A*": lambda: FunctionPlanner(_a_star),
+    "A* ideal": lambda: FunctionPlanner(_a_star, full_map=True),
     "D* Lite": DStarLite,
-    "BFS 2D (baseline)": lambda: FunctionPlanner(bfs_2d),
+    "BFS 2D": lambda: FunctionPlanner(bfs_2d),
+    "DFS 2D": lambda: FunctionPlanner(dfs_2d),
 }

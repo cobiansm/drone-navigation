@@ -199,7 +199,7 @@ class TestInSimulation(Base):
         p = Params(hidden_goal=True)
         for seed in range(15):
             scn = generate("random", 20, 0.25, seed)
-            sim = Simulation(scn, p, PLANNERS["A* ideal (full map)"]())
+            sim = Simulation(scn, p, PLANNERS["A* ideal"]())
             sim.run()
             d = sim.drones[0]
             optimum = astar.a_star(KnownMap.full(scn), d.trail[0], d.goal, p).cost

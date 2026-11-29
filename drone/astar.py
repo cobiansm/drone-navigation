@@ -1,52 +1,74 @@
-# =====================================================================
-#   YOUR PART: A* algorithm
-# =====================================================================
-#
-# Implement `heuristic` and `a_star`. Simulation, dashboard and tests already use them.
-#
-# CONTRACT
-# --------
-# a_star(kmap, start, goal, p) -> PlanResult
-#
-#   kmap    KnownMap | kmap.state((r, c)) -> FREE, WALL or None (unknown) | outside = WALL
-#   start   drone state (row, col, heading) | heading 0..7
-#   goal    cell (row, col) | any heading counts as arrived
-#           hidden goal mode: before the goal is seen, this is the chosen frontier (same for A*)
-#   p       Params: p.t_rot, p.t_move, p.t_diag, p.c_unknown, ...
-#
-#   Returns PlanResult(path, cost, expanded):
-#     path      states from `start` to a state on `goal`, both included
-#               each consecutive pair = ONE action (turn 45° or move 1 cell)
-#               start already on goal: [start] | no route: None
-#     cost      sum of action costs | math.inf if no route
-#     expanded  states popped from the priority queue and expanded
-#
-# heuristic(state, goal, p) -> float
-#
-#   Estimated cost from `state` to `goal`. Must be ADMISSIBLE (never above the real cost)
-#   for A* to return the optimum. a_star must call THIS function by name: tests replace
-#   it with 0 to check that your result is optimal.
-#
-# AVAILABLE (drone/model.py)
-# --------------------------
-#   neighbors(state, kmap, p) -> [(next_state, cost), ...]
-#       Possible actions and their costs. Rules already applied: no walls, no corner
-#       cutting, unknown = free (+ p.c_unknown).
-#   Priority queue: `heapq` (as in Prim / Dijkstra in class).
+# A* search: finds the cheapest route (turns and moves) to the goal cell, guided by the octile distance
+# Octile distance: the time to reach the goal moving diagonally first and then straight, ignoring walls and turns
 #
 # HOW TO TEST
 # -----------
 #   py -m unittest tests.test_astar -v
-#   py main.py   (select "A* (own)" in the dashboard)
-import heapq      # noqa: F401  (priority queue)
-import math       # noqa: F401
+#   py main.py   (select "A*" in the dashboard)
+import heapq
+import math
 
-from .model import PlanResult, neighbors  # noqa: F401
+from .model import PlanResult, neighbors
 
 
+# Octile distance in time: diagonals first, then straight
+# Admissible + consistent with 8 directions (ignores walls, turns, unknown penalty)
 def heuristic(state, goal, p):
-    raise NotImplementedError("Implement the heuristic in drone/astar.py")
+    dr = abs(state[0] - goal[0])
+    dc = abs(state[1] - goal[1])
+    diag = min(dr, dc)
+    straight = max(dr, dc) - diag
+    return diag * p.t_diag + straight * p.t_move
 
 
 def a_star(kmap, start, goal, p):
-    raise NotImplementedError("Implement A* in drone/astar.py")
+    goal = tuple(goal)
+
+    # g per state | previous state | visited (closed) states
+    distances = {start: 0.0}
+    previous = {start: None}
+    visited = set()
+
+    # frontier: heap of (priority = g + h, state)
+    frontier = [(heuristic(start, goal, p), start)]
+    expanded = 0
+    end = None
+
+    while frontier:
+        # remove the state with the lowest priority
+        priority, node = heapq.heappop(frontier)
+
+        # skip if already visited (old heap entry)
+        if node in visited:
+            continue
+        visited.add(node)
+
+        # stop when the goal cell is reached (any heading)
+        if node[:2] == goal:
+            end = node
+            break
+        expanded += 1
+
+        # explore the actions from the current state
+        for neighbor, step in neighbors(node, kmap, p):
+            if neighbor in visited:
+                continue
+            new_cost = distances[node] + step
+
+            # update if a cheaper path is found
+            if new_cost < distances.get(neighbor, math.inf):
+                distances[neighbor] = new_cost
+                previous[neighbor] = node
+                heapq.heappush(frontier, (new_cost + heuristic(neighbor, goal, p), neighbor))
+
+    # no path: the goal was never reached
+    if end is None:
+        return PlanResult(None, math.inf, expanded)
+
+    # rebuild the path going back from the goal state to the start
+    path = [end]
+    while path[-1] != start:
+        path.append(previous[path[-1]])
+    path.reverse()
+
+    return PlanResult(path, distances[end], expanded)

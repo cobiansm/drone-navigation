@@ -14,7 +14,7 @@ from matplotlib.figure import Figure
 
 from drone import benchmark, calibration
 from drone.exploration import frontiers
-from drone.export_webots import ROOT, WORLDS_DIR, export
+from drone.export_webots import ROOT, WORLDS_DIR, export, find_webots, open_in_webots
 from drone.model import DIRS
 from drone.params import Params
 from drone.planners import PLANNERS
@@ -205,7 +205,10 @@ class Dashboard(ctk.CTk):
             self._sliders(frame, CONTROLS[title])
             ctk.CTkFrame(frame, fg_color="transparent", height=6).pack()
         row = ctk.CTkFrame(frame, fg_color="transparent")                # Motion card: Webots calibration
-        row.pack(fill="x", padx=14, pady=(2, 12))
+        row.pack(fill="x", padx=14, pady=(2, 4))
+        self.calib_label = ctk.CTkLabel(frame, text="", text_color=MUTED, font=font(11), justify="left")
+        self.calib_label.pack(anchor="w", padx=14, pady=(0, 12))
+        self._show_calibration()
         for i, (text, action) in enumerate((("Load calibration", self.load_calibration),
                                             ("Default times", self.default_times))):
             ctk.CTkButton(row, text=text, command=action, height=30, corner_radius=8, fg_color=FIELD,
@@ -343,13 +346,16 @@ class Dashboard(ctk.CTk):
         if not times:
             messagebox.showerror("Calibration", "The files have no measured actions.")
             return
-        for param, value in times.items():
-            self.vars[param].set(round(value, 3))
+        calibration.save(results)                   # from now on every Webots export plans with these times
         report = os.path.normpath(os.path.join(os.path.dirname(paths[0]), "calibration.txt"))
         with open(report, "w", encoding="utf-8") as f:
             f.write(text + "\n")
-        self.reset()
-        messagebox.showinfo("Calibration", f"{text}\n\nSaved to {report}")
+        self._show_calibration()
+        messagebox.showinfo("Calibration", f"{text}\n\nWebots exports will now plan with these times "
+                                           f"(the 2D sliders keep their values).\nReport saved to {report}")
+
+    def _show_calibration(self):
+        self.calib_label.configure(text=calibration.describe(calibration.load()))
 
     def default_times(self):
         base = Params()
@@ -363,13 +369,22 @@ class Dashboard(ctk.CTk):
                                             initialfile="scenario.wbt", filetypes=[("Webots world", "*.wbt")])
         if not path:
             return
+        cal = calibration.load()                    # real times measured in Webots, if there is a calibration
         try:
-            export(self.scenario, self.params(), path, planner=self.var_planner.get())
+            export(self.scenario, calibration.apply(self.params(), cal), path, planner=self.var_planner.get())
         except (OSError, ValueError) as e:
             messagebox.showerror("Could not export", str(e))
             return
-        messagebox.showinfo("Exported", f"World saved to:\n{path}\n\nOpen it in Webots and press Play. "
-                                        f"Planner: {self.var_planner.get()}")
+        info = f"World saved to:\n{path}\n\nPlanner: {self.var_planner.get()}\n{calibration.describe(cal)}"
+        if not find_webots():
+            messagebox.showinfo("Exported", f"{info}\n\nWebots was not found on this computer: open the world "
+                                            "in Webots manually and press Play.")
+            return
+        if messagebox.askyesno("Exported", f"{info}\n\nOpen it in Webots now? (then press Play)"):
+            try:
+                open_in_webots(path)
+            except OSError as e:
+                messagebox.showerror("Could not open Webots", str(e))
 
     def load(self):
         path = filedialog.askopenfilename(initialdir=self._folder(), filetypes=[("Scenario", "*.json")])

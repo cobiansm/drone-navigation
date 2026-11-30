@@ -1,0 +1,10 @@
+Calibrated from 3 Webots run(s):
+  45° turn: 0.50 s -> 2.54 s  (46 actions)
+  straight move: 1.00 s -> 2.67 s  (49 actions)
+  diagonal move: 1.41 s -> 3.14 s  (10 actions)
+
+Flight time: measured vs model
+  calib_hidden_A.json: measured 105.9 s | before 31.7 s (-70 %) | after 106.1 s (+0.1 %)
+  calib_maze_A.json: measured 124.8 s | before 38.0 s (-70 %) | after 126.8 s (+1.6 %)
+  calib_random_A.json: measured 48.3 s | before 16.5 s (-66 %) | after 47.6 s (-1.5 %)
+  (after = calibrated with the other runs only)

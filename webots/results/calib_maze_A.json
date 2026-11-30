@@ -1,0 +1,33 @@
+{
+  "scenario": "calib_maze.json",
+  "planner": "A*",
+  "status": "reached",
+  "success": true,
+  "flight_time_s": 124.83200000000004,
+  "sim_time_total_s": 129.536,
+  "turns": 20,
+  "moves": 28,
+  "replans": 13,
+  "expanded": 1264,
+  "cpu_ms": 5.165500013390556,
+  "energy_rel": 172.13704785315485,
+  "map_discovered_pct": 85.12396694214875,
+  "actions": {
+    "turn 45": {
+      "count": 20,
+      "mean_time_s": 2.5616000000000008,
+      "min_time_s": 2.3840000000000003,
+      "max_time_s": 4.5600000000000005,
+      "mean_energy": 3.388805570855338,
+      "model_time_s": 0.5
+    },
+    "move straight": {
+      "count": 28,
+      "mean_time_s": 2.6285714285714294,
+      "min_time_s": 2.5919999999999845,
+      "max_time_s": 2.720000000000013,
+      "mean_energy": 3.484292061270795,
+      "model_time_s": 1.0
+    }
+  }
+}

@@ -1,0 +1,838 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [ "Drone navigation with limited visibility (exported from drone-navigation)" ]
+  title "Drone navigation"
+  basicTimeStep 8
+  defaultDamping Damping { linear 0.5 angular 0.5 }
+}
+Viewpoint {
+  orientation -0.4159 0.4159 0.8087 1.7815
+  position 0 -31.25 43.6995
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 27 27
+  tileSize 1 1
+  appearance PBRAppearance { baseColor 0.16 0.17 0.2 roughness 1 metalness 0 }
+}
+Solid {
+  translation 0 12 1
+  children [ Shape { appearance DEF WALL_LOOK PBRAppearance { baseColor 0.54 0.58 0.65 roughness 1 metalness 0 } geometry Box { size 25 1 2 } } ]
+  name "wall_0"
+  boundingObject Box { size 25 1 2 }
+}
+Solid {
+  translation -12 11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_1"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_2"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_3"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_4"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 1 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_5"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 6 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_6"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 9 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_7"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_8"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -11.5 9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_9"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -9 9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_10"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -5 9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_11"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1 9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_12"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_13"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_14"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9.5 8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_15"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -5 8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_16"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_17"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_18"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -6 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_19"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_20"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 1.5 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_21"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 6.5 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_22"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 9 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_23"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_24"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_25"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_26"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1.5 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_27"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 2 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 3 1 2 } } ]
+  name "wall_28"
+  boundingObject Box { size 3 1 2 }
+}
+Solid {
+  translation 6 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_29"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 8 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_30"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 10 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_31"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_32"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_33"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -10 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_34"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -7.5 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_35"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -5 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_36"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 0 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_37"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 3 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_38"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 10 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_39"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_40"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_41"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -3 4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_42"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 0 4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_43"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 2 4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_44"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_45"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_46"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -8.5 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_47"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -6 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_48"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 4 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_49"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 7 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_50"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_51"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_52"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -4 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_53"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_54"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 5 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_55"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 7 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_56"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 11 2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 3 1 2 } } ]
+  name "wall_57"
+  boundingObject Box { size 3 1 2 }
+}
+Solid {
+  translation -12 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_58"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -7 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_59"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -4 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_60"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 1 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_61"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 7.5 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_62"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 12 1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_63"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_64"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_65"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 0 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_66"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 2.5 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_67"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 9.5 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_68"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 12 0 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_69"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_70"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -5 -1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 3 1 2 } } ]
+  name "wall_71"
+  boundingObject Box { size 3 1 2 }
+}
+Solid {
+  translation -2 -1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_72"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 2 -1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_73"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -1 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_74"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_75"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -3.5 -2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_76"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -0.5 -2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_77"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 12 -2 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_78"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_79"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_80"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -3 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_81"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -0.5 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_82"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 3 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 3 1 2 } } ]
+  name "wall_83"
+  boundingObject Box { size 3 1 2 }
+}
+Solid {
+  translation 7 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_84"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 10 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_85"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -3 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_86"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_87"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -3 -4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_88"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1 -4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_89"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 4.5 -4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_90"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 12 -4 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_91"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -11 -5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 3 1 2 } } ]
+  name "wall_92"
+  boundingObject Box { size 3 1 2 }
+}
+Solid {
+  translation -6.5 -5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 4 1 2 } } ]
+  name "wall_93"
+  boundingObject Box { size 4 1 2 }
+}
+Solid {
+  translation -1.5 -5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_94"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 12 -5 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_95"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -11.5 -6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_96"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 0.5 -6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_97"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 4 -6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_98"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 10 -6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_99"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -6 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_100"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -11.5 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_101"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -7.5 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_102"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -1 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_103"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 4 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_104"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 6.5 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_105"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 10 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_106"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -7 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_107"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_108"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -2 -8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_109"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 2 -8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_110"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 11.5 -8 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_111"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -12 -9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_112"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -5.5 -9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_113"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 2.5 -9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_114"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 10 -9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_115"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -9 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_116"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -12 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_117"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -7 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_118"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -4 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_119"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -1 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_120"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 3.5 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_121"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 6 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_122"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 8 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_123"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 11.5 -10 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_124"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -12 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_125"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation -9.5 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_126"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -5.5 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_127"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation -3 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_128"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 0.5 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 2 1 2 } } ]
+  name "wall_129"
+  boundingObject Box { size 2 1 2 }
+}
+Solid {
+  translation 4 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_130"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 12 -11 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 1 1 2 } } ]
+  name "wall_131"
+  boundingObject Box { size 1 1 2 }
+}
+Solid {
+  translation 0 -12 1
+  children [ Shape { appearance USE WALL_LOOK geometry Box { size 25 1 2 } } ]
+  name "wall_132"
+  boundingObject Box { size 25 1 2 }
+}
+Pose {
+  translation 11 -11 0.01
+  children [ Shape { appearance PBRAppearance { baseColor 0.13 0.77 0.37 emissiveColor 0.05 0.3 0.1 roughness 1 metalness 0 } geometry Cylinder { height 0.02 radius 0.35 } } ]
+}
+DEF OVERLAY Group {
+}
+Mavic2Pro {
+  translation -11 11 0.1
+  rotation 0 0 1 0
+  controller "drone_nav"
+  controllerArgs [ "--scenario" "sample.json" "--planner" "D* Lite" "--cell" "1" "--altitude" "1" "--camera" ]
+  supervisor TRUE
+  cameraSlot [ Camera { width 480 height 270 near 0.1 fieldOfView 1.5708 } ]
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "cost_demo_default.json",
+  "planner": "A*",
+  "status": "reached",
+  "success": true,
+  "flight_time_s": 138.776,
+  "sim_time_total_s": 143.52,
+  "turns": 24,
+  "moves": 29,
+  "replans": 11,
+  "expanded": 1259,
+  "cpu_ms": 6.297100044321269,
+  "energy_rel": 190.68451870636528,
+  "map_discovered_pct": 72.0,
+  "actions": {
+    "move straight": {
+      "count": 26,
+      "mean_time_s": 2.711384615384617,
+      "min_time_s": 2.5919999999999987,
+      "max_time_s": 4.224,
+      "mean_energy": 3.5896611122232938,
+      "model_time_s": 1.0
+    },
+    "turn 45": {
+      "count": 24,
+      "mean_time_s": 2.4533333333333336,
+      "min_time_s": 2.3840000000000003,
+      "max_time_s": 2.4880000000000138,
+      "mean_energy": 3.2514977699621723,
+      "model_time_s": 0.5
+    },
+    "move diagonal": {
+      "count": 3,
+      "mean_time_s": 3.133333333333327,
+      "min_time_s": 3.0319999999999823,
+      "max_time_s": 3.184000000000001,
+      "mean_energy": 4.154621440550296,
+      "model_time_s": 1.4142135623730951
+    }
+  }
+}

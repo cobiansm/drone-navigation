@@ -1,0 +1,17 @@
+{
+  "times": {
+    "t_rot": 2.539130434782609,
+    "t_move": 2.670693877551021,
+    "t_diag": 3.1432
+  },
+  "counts": {
+    "t_rot": 46,
+    "t_move": 49,
+    "t_diag": 10
+  },
+  "files": [
+    "calib_hidden_A.json",
+    "calib_maze_A.json",
+    "calib_random_A.json"
+  ]
+}

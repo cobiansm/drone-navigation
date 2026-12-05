@@ -578,7 +578,7 @@ class Dashboard(ctk.CTk):
             for d in self.sim.drones:
                 r, c, h = d.state
                 if self.var_cone.get() and not d.done:
-                    pts = [v for pr, pc in cone_outline(r, c, h, self.sim.p) for v in self._xy(pr, pc)]
+                    pts = [v for pr, pc in cone_outline(r, c, h, self.sim.p, scenario=self.scenario) for v in self._xy(pr, pc)]
                     cv.create_polygon(pts, fill=DRONE_COLOR, stipple="gray25", outline=DRONE_COLOR, tags="layer")
                 if len(d.trail) > 1:
                     pts = [v for s in d.trail for v in self._center(s[0], s[1])]

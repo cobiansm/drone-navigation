@@ -1,4 +1,4 @@
-# Entry point: py main.py
+# Entry point main.py
 from gui.dashboard import main
 
 if __name__ == "__main__":

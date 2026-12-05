@@ -41,12 +41,30 @@ def sense(scenario, kmap, r, c, h, p):
     return new
 
 
+# How far a ray gets before hitting a wall or the map edge (same steps as sense)
+def _ray_length(scenario, r, c, sin_a, cos_a, view_range):
+    d = 0.5
+    while d <= view_range:
+        cell = (int(round(r + d * sin_a)), int(round(c + d * cos_a)))
+        if not scenario.inside(*cell) or scenario.is_wall(*cell):
+            return d
+        d += 0.5
+    return view_range
+
+
 # Cone outline (row, col) for drawing | cell center = +0.5
-def cone_outline(r, c, h, p, segments=16):
+# With a scenario, each edge ray is cut where it hits a wall, so the cone shows what the drone really sees
+def cone_outline(r, c, h, p, segments=16, scenario=None):
     base = _base_angle(h)
     cr, cc = r + 0.5, c + 0.5
+    if scenario is not None:
+        segments = max(segments, int(p.fov // 5))
     points = [] if p.fov >= 360 else [(cr, cc)]
     for k in range(segments + 1):
         ang = base + math.radians(-p.fov / 2 + p.fov * k / segments)
-        points.append((cr + p.view_range * math.sin(ang), cc + p.view_range * math.cos(ang)))
+        sin_a, cos_a = math.sin(ang), math.cos(ang)
+        length = p.view_range
+        if scenario is not None:
+            length = _ray_length(scenario, r, c, sin_a, cos_a, p.view_range)
+        points.append((cr + length * sin_a, cc + length * cos_a))
     return points
